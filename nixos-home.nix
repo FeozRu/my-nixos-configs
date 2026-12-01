@@ -91,17 +91,24 @@ let
     exec /home/${userName}/Applications/PortProtonQt/AppRun "$@"
   '';
 
-  # Прямой запуск для проверки: обходит pressure-vessel внутри PortProton.
+  # Прямой запуск Frater мимо машины PortProton: префикс заморожен, ничего
+  # не перегенерируется между запусками.
+  # Раскладка: в префиксе Preload = только US (статично). Нестабильный sed
+  # по user.reg убран; вместо него — PortProton'овский трюк с форсом US-кеймапа
+  # через setxkbmap|xkbcomp, который у самого PortProton отключён на Wayland
+  # (check_wayland_session), а на XWayland он работает и чинит WASD независимо
+  # от активной раскладки в композиторе.
   fraterPortproton = pkgs.writeShellScriptBin "frater-portproton" ''
     source ${portProtonNixosEnv}
     export WINEPREFIX="/home/${userName}/PortProtonQt/data/prefixes/FRATER"
-    # Locale CP1251 не трогаем; только US keyboard preload для WASD.
-    if [[ -f "$WINEPREFIX/user.reg" ]]; then
-      sed -i 's/"1"="00000419"/"1"="00000409"/' "$WINEPREFIX/user.reg"
+    if [[ -n "''${DISPLAY:-}" ]]; then
+      "${pkgs.xorg.setxkbmap}/bin/setxkbmap" -model pc101 us -print \
+        | "${pkgs.xorg.xkbcomp}/bin/xkbcomp" - "''${DISPLAY}" 2>/dev/null
     fi
     export WINE="/home/${userName}/PortProtonQt/data/dist/WINE_LG_11-10/bin/wine"
     export WINESERVER="/home/${userName}/PortProtonQt/data/dist/WINE_LG_11-10/bin/wineserver"
     export WINEDEBUG="-all"
+    export WINEDLLOVERRIDES="winemenubuilder="
     cd "$WINEPREFIX/drive_c/Program Files (x86)/Frater" || exit 1
     exec "$WINE" ./frater.exe "$@"
   '';
