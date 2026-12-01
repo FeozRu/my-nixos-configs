@@ -21,32 +21,22 @@
 
     firefox chromium
 
-    telegram-desktop thunderbird
+    telegram-desktop
     vesktop
-    dissent
-    kdePackages.krdc
     teamspeak6-client
 
     ventoy-full-gtk
 
     vlc
-    gelly
-    # видеоредактор из исходников: пакеты `kadr` / `kadr-full` из flake-инпута
-    # kadr, обновляются через `nix flake update kadr` (см. pkgs/kadr.nix)
-    kadr-full
     pavucontrol
-    inkscape
     pkgs-stable.krita
-    kdePackages.gwenview shotwell kdePackages.elisa
-
-    onlyoffice-desktopeditors obsidian
+    kdePackages.gwenview shotwell
 
     zed-editor-fhs
     zcode # Z.ai GLM ADE (flake-input zcode-nix, официальный .deb)
     dbeaver-bin
     bruno
     pkgs.nodejs
-    opencode
     gradle
     kotlin
     binaryen
@@ -70,7 +60,7 @@
     kdePackages.ark kdePackages.kate kdePackages.konsole kdePackages.kdeconnect-kde
     kdePackages.kalk kdePackages.kpat
 
-    wireguard-tools networkmanager-openvpn
+    wireguard-tools
 
     # Диагностика DNS и сети
     dnsutils # dig, nslookup, host (bind.dnsutils)
@@ -103,13 +93,6 @@
     '')
 
 
-    # ВАЖНО: moonlight-qt берём из unstable (pkgs), а не из pkgs-stable.
-    # hardware.graphics ставит DRI-драйверы из unstable (mesa 26.x), чей
-    # VA-API-драйвер radeonsi_drv_video.so экспортирует только __vaDriverInit_1_24.
-    # libva 2.22 из стабильного пина такую версию не умеет и VA-API падает с
-    # "has no function __vaDriverInit_1_0" -> Moonlight пишет "No functioning
-    # hardware accelerated video decoder". libva 2.24.1 из unstable совместима.
-    moonlight-qt
 
     # Кастомный клиент Moonlight (форк Nonary, ветка VRR) — нужен для связки с
     # хостом Vibepollo: VRR-пейсинг, кодек PyroWave, передача микрофона.
