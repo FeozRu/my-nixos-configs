@@ -149,6 +149,13 @@ in
           "bluez5.enable-sbc-xq" = true;
           "bluez5.enable-msbc" = true;
           "bluez5.enable-hw-volume" = true;
+
+          # Только A2DP: без ролей HFP/HSP у BT-карты не появляется
+          # headset-профиля, и приложения (OBS, TeamSpeak), открывающие
+          # «блютуз-микрофон», не могут переключить наушники в режим
+          # звонка с mSBC (приглушённый звук). Микрофон — USB/VBAN.
+          # Если понадобится BT-микрофон, добавить сюда hfp_hf/hfp_ag.
+          "bluez5.roles" = [ "a2dp_sink" "a2dp_source" ];
         };
       };
 
